@@ -35,11 +35,11 @@ fn main() {
 
         // Exit program if user input q (not case-sensitive)
         if trimmed.eq_ignore_ascii_case("q") {
-            std::process::exit(0);
+            exit(0);
         }
 
         // Breaks loop if user inputed an integer (parsed as i32 first to check if input is out of range or non-number)
-        match word_count.trim().parse::<i32>() {
+        match trimmed.parse::<i32>() {
             Ok(num) if (1..=100).contains(&num) => break num as u32,
             Ok(_) => println!("Value must be between 1 and 100!"),
             Err(_) => println!("Invalid Input!"),
