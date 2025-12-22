@@ -15,8 +15,8 @@ Visit the [Releases](https://github.com/JPRock54/Diceware-Rust/releases) page to
 2. Navigate to the folder where you downloaded the file.
 3. (Linux Only) Make the program exectuable: chmod +x Diceware-amd64-linux-v1.0.1 
 4. Run the program:
-- Linux: ./Diceware-amd64-linux-v1.0.1 
-- Windows: Diceware-amd64-windows-v1.0.1.exe 
+    - Linux: ./Diceware-amd64-linux-v1.0.1 
+    - Windows: Diceware-amd64-windows-v1.0.1.exe 
 
 ## Security Note
 This program uses a modified Diceware wordlist found [here](https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt). For maximum security, it is recommended to use at least 6 words for your passphrase. This provides approximately 77 bits of entropy, which is currently considered secure against modern brute-force attacks.
