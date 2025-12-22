@@ -19,7 +19,7 @@ Visit the [Releases](https://github.com/JPRock54/Diceware-Rust/releases) page to
 - Windows: Diceware-amd64-windows-v1.0.1.exe 
 
 ## Security Note
-This program uses the standard Diceware wordlist. For maximum security, it is recommended to use at least 6 words for your passphrase. This provides approximately 77 bits of entropy, which is currently considered secure against modern brute-force attacks.
+This program uses a modified Diceware wordlist found [here](https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt). For maximum security, it is recommended to use at least 6 words for your passphrase. This provides approximately 77 bits of entropy, which is currently considered secure against modern brute-force attacks.
 
 ## Building from Source
 If you have Rust installed, you can build the project yourself:
