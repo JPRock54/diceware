@@ -24,7 +24,7 @@ This program uses a modified Diceware wordlist found [here](https://www.eff.org/
 ## Building from Source
 If you have Rust installed, you can build the project yourself:
 ```
-git clone https://github.com/JPRock54/Diceware-Rust.git
-cd Diceware-Rust
+git clone https://github.com/JPRock54/diceware.git
+cd diceware
 cargo build --release
 ```
