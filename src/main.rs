@@ -18,67 +18,74 @@ unsavory", "unscathed", "unscented", "unscrew", "unsealed", "unseated", "unsecur
 
 // Main
 fn main() {
-    // Loops until integer is inputed
+    // Loops until integer is inputed or user qiots
     let word_count : u32 = loop {
         // Forces user input on same line
         print!("Enter how many words you want (type q to quit): ");
-        let mut word_count = String::new();
-        io::stdout()
-            .flush()
-            .expect("Failure... exiting!");
+        let mut input = String::new();
 
-        // Gets user input
-        io::stdin()
-            .read_line(&mut word_count)
-            .expect("Failure... exiting!");
+        // Flush stdout to ensure the prompt appears before input
+        io::stdout().flush().expect("Failed to flush stdout");
+
+        // Attempts to get user input
+        io::stdin().read_line(&mut input).expect("Failed to read line!");
         
-        // Allows the user to quit
-        if ["q", "Q"].contains(&word_count.trim()) {
-            exit(0);
+        // Trim input
+        let trimmed = input.trim();
+
+        // Exit program if user input q (not case-sensitive)
+        if trimmed.eq_ignore_ascii_case("q") {
+            std::process::exit(0);
         }
 
-        // Breaks loop if user inputed an integer
-        match word_count.trim().parse() {
-            Ok(num) => break num,
-            Err(_) => {
-                println!("Invalid Input");
-                continue;
-            }
+        // Breaks loop if user inputed an integer (parsed as i32 first to check if input is out of range or non-number)
+        match word_count.trim().parse::<i32>() {
+            Ok(num) if (1..=100).contains(&num) => break num as u32,
+            Ok(_) => println!("Value must be between 1 and 100!"),
+            Err(_) => println!("Invalid Input!"),
         };
     };
 
     // Generates diceware phrase
     let phrase = generate_diceware(word_count);
-    println!("Your diceware phrase is:{phrase}");
+    println!("Your diceware phrase is: {phrase}");
 }
 
-// Generates phrase based on word count
+// Generates the word by calling rolls and looking up words
 fn generate_diceware(word_count: u32) -> String {
     // Gets dice roll then list index and then appends word to final phrase
-    let mut phrase = String::from("");
+    let mut phrase = Vec::new(); // Vector
+    let mut rng = rand::rng(); // Initializes RNG once for reuse for efficieny
+
+    // Rolls dice and adds looked up word to vector
     for _i in 0..word_count {
-        let roll = generate_roll();
+        let roll = generate_roll(&mut rng);
         let index = get_index(&roll);
-        phrase = phrase + " " + (WORD_LIST[index as usize]);
+        phrase.push(WORD_LIST[index as usize]);
     }
     
-    phrase
+    // Combiens the vector into a single String with spaces
+    phrase.join(" ")
 }
 
 // Gets the index in the words list based on rolls
 fn get_index(&rolls: &[u32;NUMBER_OF_DICE]) -> u32 {
-    let mut total: u32 = 1;
-    for i in (0..NUMBER_OF_DICE).rev() {
-        total = total + (rolls[i] - 1) * 6u32.pow((NUMBER_OF_DICE-i-1).try_into().unwrap())
+    let mut total: u32 = 0;
+
+    // Horner's Method: shift the total by base 6 and add new digits
+    for i in 0..NUMBER_OF_DICE {
+        total = (total * 6) + (rolls[i] - 1)
     }
+
     total
 }
 
-// Generates a length five array based on five "dice rolls"
-fn generate_roll() -> [u32;NUMBER_OF_DICE] {
+// Simulates physical dice by generating random numbers between 1 and 6
+fn generate_roll(rng: &mut rand::rngs::ThreadRng) -> [u32;NUMBER_OF_DICE] {
     let mut dice_rolls = [9u32;NUMBER_OF_DICE];
     for i in 0..NUMBER_OF_DICE {
-        dice_rolls[i] = rand::rng().random_range(1..=6);
+        dice_rolls[i] = rng.random_range(1..=6);
     }
+
     dice_rolls
 }
