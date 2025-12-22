@@ -8,7 +8,7 @@ A fast, secure, and lightweight Diceware password generator written in Rust. Thi
 - Cross-Platform: Available as a standalone binary for Linux and Windows.
 
 ## Download & Installation
-Visit the [Releases](https://github.com/JPRock54/Diceware-Rust/releases) page to download the latest binary for your system. Or build it yourself [Building fron source](https://github.com/JPRock54/Diceware-Rust?tab=readme-ov-file#building-from-source)
+Visit the [Releases](https://github.com/JPRock54/Diceware-Rust/releases) page to download the latest binary for your system. Or build it yourself: [Building fron Source](https://github.com/JPRock54/Diceware-Rust?tab=readme-ov-file#building-from-source).
 
 ## How to Use
 1. Open your terminal or command prompt.
